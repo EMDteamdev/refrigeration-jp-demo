@@ -115,22 +115,26 @@
   });
 })();
 
-// Soumission préremplie depuis une sous-catégorie (?pour=maison&service=...)
+// Soumission préremplie depuis une sous-catégorie (?pour=maison&service=...) + service selon le secteur
 (() => {
-  const f = document.querySelector('form.dm'); if (!f) return;
-  const q = new URLSearchParams(location.search), pour = q.get('pour'), service = q.get('service');
-  const noms = { maison: 'Ma maison', commerce: 'Mon commerce', usine: 'Mon usine' };
-  if (pour && noms[pour]) { const r = f.querySelector(`input[name=pour][value="${noms[pour]}"]`); if (r) r.checked = true; }
-  if (service) {
-    const b = f.querySelector('input[name=besoin][value="Soumission"]'); if (b) b.checked = true;
-    const m = f.querySelector('[name=message]'); if (m && !m.value) m.value = `Service : ${service}\n`;
-    const sel = f.querySelector('[name=equipement]');
-    if (sel) {
-      const t = service.toLowerCase();
-      const o = [...sel.options].find((x) => t.startsWith(x.text.toLowerCase().slice(0, 10)) || x.text.toLowerCase().startsWith(t.slice(0, 10)));
-      sel.value = o ? o.text : 'Autre';
+  document.querySelectorAll('form.dm').forEach((f) => {
+    const noms = { maison: 'Ma maison', commerce: 'Mon commerce', usine: 'Mon usine' };
+    const choisirSecteur = (cle) => { const r = f.querySelector(`input[name=pour][value="${noms[cle]}"]`); if (r) r.checked = true; };
+    // Changer de secteur retire un service qui n'appartient pas au nouveau secteur
+    f.querySelectorAll('input[name=pour]').forEach((r) => r.addEventListener('change', () => {
+      const s = f.querySelector('input[name=service]:checked'); if (!s) return;
+      const cle = Object.keys(noms).find((k) => noms[k] === r.value);
+      if (s.closest('.svc-groupe').dataset.pour !== cle) s.checked = false;
+    }));
+    if (f.id !== 'formulaire' || !location.search) return;
+    const q = new URLSearchParams(location.search), pour = q.get('pour'), service = q.get('service');
+    if (pour && noms[pour]) choisirSecteur(pour);
+    if (service) {
+      const g = f.querySelector(`.svc-groupe[data-pour="${pour}"]`) || f;
+      const r = [...g.querySelectorAll('input[name=service]')].find((x) => x.value === service);
+      if (r) r.checked = true;
     }
-  }
+  });
 })();
 
 // Sous-catégories : la photo collante suit le service survolé ou centré à l'écran
