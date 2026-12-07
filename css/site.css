@@ -921,3 +921,27 @@ form.dm{display:block}
 .svc-choix input:checked+span::before{background:var(--jaune);border-color:var(--jaune);box-shadow:inset 0 0 0 3px var(--encre)}
 .svc-choix input:focus-visible+span{outline:2px solid var(--encre);outline-offset:2px}
 @media (max-width:860px){.svc-choix span{padding:10px 13px;font-size:14px}}
+
+/* Service : menu à un clic */
+.svc-menu{position:relative}
+.svc-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px;border-radius:12px;background:#fff;border:1px solid rgba(22,20,15,.12);font:500 16.5px/1.2 var(--texte);color:#7c7668;cursor:pointer;text-align:left;transition:border-color .3s,box-shadow .3s}
+.svc-btn i{width:34px;height:34px;border-radius:50%;background:var(--encre);color:var(--jaune);display:grid;place-items:center;flex:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.svc-btn:hover{border-color:var(--encre)}
+.svc-menu.choisi .svc-btn{color:var(--encre);border-color:var(--encre)}
+.svc-menu.choisi .svc-val::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--jaune);box-shadow:0 0 0 2px var(--encre);margin-right:10px;vertical-align:1px}
+.svc-menu.ouvert .svc-btn{border-color:var(--encre);box-shadow:0 0 0 4px rgba(253,255,0,.5)}
+.svc-menu.ouvert .svc-btn i{transform:rotate(180deg)}
+.svc-btn:focus-visible{outline:2px solid var(--encre);outline-offset:3px}
+.svc-panneau{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),margin .5s;margin-top:0}
+.svc-panneau>*{min-height:0;overflow:hidden}
+.svc-menu.ouvert .svc-panneau{grid-template-rows:1fr;margin-top:10px}
+.svc-menu:not(.ouvert) .svc-panneau .svc-groupe{visibility:hidden}
+.svc-panneau .svc-groupe{flex-direction:column;gap:0;background:#fff;border:1px solid rgba(22,20,15,.12);border-radius:12px;padding:6px;animation:none!important}
+.svc-panneau .svc-choix span{width:100%;border:0;border-radius:8px;background:none;padding:12px 12px;font-size:15px}
+.svc-panneau .svc-choix:hover span{background:var(--creme);transform:none}
+.svc-panneau .svc-choix input:checked+span{background:var(--encre);color:#fff}
+@media (min-width:861px){.svc-panneau .svc-groupe{display:none;grid-template-columns:1fr 1fr}
+.dm:has(input[name=pour][value="Ma maison"]:checked) .svc-panneau .svc-groupe[data-pour=maison],
+.dm:has(input[name=pour][value="Mon commerce"]:checked) .svc-panneau .svc-groupe[data-pour=commerce],
+.dm:has(input[name=pour][value="Mon usine"]:checked) .svc-panneau .svc-groupe[data-pour=usine]{display:grid}}
+.svc-panneau .svc-groupe{flex-wrap:nowrap}

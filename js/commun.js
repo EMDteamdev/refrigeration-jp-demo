@@ -119,12 +119,21 @@
 (() => {
   document.querySelectorAll('form.dm').forEach((f) => {
     const noms = { maison: 'Ma maison', commerce: 'Mon commerce', usine: 'Mon usine' };
+    // Menu « Choisir mon service » : un clic ouvre la liste du secteur, un clic choisit et referme
+    const menu = f.querySelector('.svc-menu'), btn = f.querySelector('.svc-btn'), val = f.querySelector('.svc-val');
+    const ouvrir = (o) => { menu.classList.toggle('ouvert', o); btn.setAttribute('aria-expanded', o); };
+    const maj = () => { const c = f.querySelector('input[name=service]:checked'); val.textContent = c ? c.value : 'Choisir mon service'; menu.classList.toggle('choisi', !!c); };
+    btn.addEventListener('click', () => ouvrir(!menu.classList.contains('ouvert')));
+    f.querySelectorAll('input[name=service]').forEach((r) => r.addEventListener('change', () => { maj(); ouvrir(false); btn.focus({ preventScroll: true }); }));
+    f.querySelectorAll('input[name=pour]').forEach((r) => r.addEventListener('change', () => ouvrir(false)));
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target)) ouvrir(false); });
+    menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { ouvrir(false); btn.focus(); } });
     const choisirSecteur = (cle) => { const r = f.querySelector(`input[name=pour][value="${noms[cle]}"]`); if (r) r.checked = true; };
     // Changer de secteur retire un service qui n'appartient pas au nouveau secteur
     f.querySelectorAll('input[name=pour]').forEach((r) => r.addEventListener('change', () => {
       const s = f.querySelector('input[name=service]:checked'); if (!s) return;
       const cle = Object.keys(noms).find((k) => noms[k] === r.value);
-      if (s.closest('.svc-groupe').dataset.pour !== cle) s.checked = false;
+      if (s.closest('.svc-groupe').dataset.pour !== cle) { s.checked = false; maj(); }
     }));
     if (f.id !== 'formulaire' || !location.search) return;
     const q = new URLSearchParams(location.search), pour = q.get('pour'), service = q.get('service');
@@ -132,7 +141,7 @@
     if (service) {
       const g = f.querySelector(`.svc-groupe[data-pour="${pour}"]`) || f;
       const r = [...g.querySelectorAll('input[name=service]')].find((x) => x.value === service);
-      if (r) r.checked = true;
+      if (r) { r.checked = true; maj(); }
     }
   });
 })();
