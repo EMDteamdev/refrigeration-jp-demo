@@ -108,6 +108,13 @@
       const nom = f.querySelector('[name=nom]').value.trim().split(/\s+/)[0];
       merci.querySelector('.dm-nom').textContent = nom ? ` ${nom}` : '';
       merci.querySelector('.dm-tel').textContent = f.querySelector('[name=tel]').value.trim();
+      // Démo : la demande est gardée dans ce navigateur pour le tableau de bord (gestion.html); rien n'est envoyé
+      try {
+        const v = (n) => (f.querySelector(`[name=${n}]:checked`) || f.querySelector(`[name=${n}]`))?.value?.trim() || '';
+        const liste = JSON.parse(localStorage.getItem('rjp-demandes-site') || '[]');
+        liste.push({ id: 's' + Date.now(), recu: Date.now(), source: 'site', statut: 'nouvelle', pour: v('pour'), service: f.querySelector('[name=service]:checked')?.value || '', besoin: v('besoin'), nom: v('nom'), tel: v('tel'), courriel: v('courriel'), ville: v('ville'), moment: v('moment'), message: v('message'), page: location.pathname.split('/').pop() || 'index.html' });
+        localStorage.setItem('rjp-demandes-site', JSON.stringify(liste));
+      } catch (e) {}
       corps.hidden = true; merci.hidden = false; f.classList.add('envoye');
       f.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }, true);

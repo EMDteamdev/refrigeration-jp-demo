@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Demandes du site | Réfrigération J.P. (démo)</title>
+<meta name="theme-color" content="#0d0c0a">
+<link rel="icon" href="img/logo-jp.png">
+<link rel="preload" href="fonts/HostGrotesk-300-800-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/c2.css">
+<link rel="stylesheet" href="css/gestion.css?v=1209e">
+</head>
+<body>
+<div class="demo-bande" role="note">
+  <p><b>Démo</b> Exemples fictifs + les demandes envoyées depuis le site dans ce navigateur. Rien n'est envoyé.</p>
+  <button type="button" class="b-lien" id="reinit">Réinitialiser</button>
+</div>
+
+<header class="g-tete">
+  <a class="g-logo" href="index.html" aria-label="Retour au site de Réfrigération J.P."><img src="img/logo-jp.png" alt="Réfrigération J.P. (Beauce) inc." width="715" height="548"></a>
+  <a class="b b-contour" href="soumission.html#formulaire" target="_blank" rel="noopener">Formulaire du site <i aria-hidden="true">↗</i></a>
+</header>
+
+<main class="g-page">
+  <div class="g-haut">
+    <div><h1>Demandes du site</h1><p class="g-resume" id="resume"></p></div>
+    <div class="onglets" role="group" aria-label="Affichage"><button type="button" class="onglet" data-vue="liste" aria-pressed="true">Liste</button><button type="button" class="onglet" data-vue="pipeline" aria-pressed="false">Pipeline</button></div>
+  </div>
+  <ol class="liste" id="liste" aria-live="polite"></ol>
+  <section class="pipeline" id="pipeline" hidden aria-label="Pipeline des demandes"></section>
+</main>
+
+<script src="js/gestion.js?v=1209e"></script>
+</body>
+</html>

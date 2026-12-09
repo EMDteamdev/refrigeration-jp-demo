@@ -504,6 +504,10 @@ body.menu-ouvert{overflow:hidden}
 .dm-merci p{margin-top:12px;color:var(--doux)}
 .dm-merci b{color:var(--encre)}
 .dm-merci .dm-demo{font-size:13px;margin-top:22px;padding:10px 14px;background:var(--jaune);color:#000;display:inline-block;border-radius:6px}
+.dm-gestion{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:14px 22px;border-radius:999px;background:var(--noir);color:#f1ece3;text-decoration:none;font:600 15px/1.2 var(--texte);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.dm-gestion i{font-style:normal;transition:transform .25s}
+.dm-gestion:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(0,0,0,.55)}.dm-gestion:hover i{transform:translateX(3px)}
+.dm-gestion:active{transform:scale(.98)}
 .dm-refaire{display:block;margin:26px auto 0;background:none;border:0;border-bottom:1px solid currentColor;padding:6px 0;font:500 15px/1 var(--texte);cursor:pointer;color:var(--encre)}
 @keyframes trace{to{stroke-dashoffset:0}}
 @keyframes apparait{from{opacity:0;transform:translateY(16px)}}
